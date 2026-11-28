@@ -1,0 +1,6 @@
+{
+  "name": "Kivin's Gerenciador de Tarefas de App",
+  "description": "Organizador Android para planejar projetos de criação de aplicativos com objetivos, passo a passo, priorização de tarefas e lembretes diários.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
