@@ -1,0 +1,323 @@
+import {AppProject, DailyReminder, StarterTemplate} from '../types';
+
+export const STARTER_TEMPLATES: StarterTemplate[] = [
+  {
+    id: 'android-completo',
+    name: 'Estrutura Completa Android',
+    description: 'Da definição do problema até publicação na Play Store.',
+    defaultGoals: [
+      'Definir fluxo principal e telas essenciais do app',
+      'Construir versão funcional offline no Android',
+      'Testar em aparelho real e publicar versão inicial',
+    ],
+    defaultFolders: ['Planejamento', 'Interface e Telas', 'Dados e Publicação'],
+    defaultSteps: [
+      {
+        title: 'Mapear problema, público e funcionalidades essenciais (MVP)',
+        notes: 'Listar apenas o indispensável para a primeira versão.',
+        priority: 'alta',
+        folderIndex: 0,
+      },
+      {
+        title: 'Desenhar rascunho das telas e navegação por polegar',
+        notes: 'Garantir botões principais na parte inferior da tela.',
+        priority: 'alta',
+        folderIndex: 1,
+      },
+      {
+        title: 'Estruturar modelo de dados e armazenamento local',
+        notes: 'Definir entidades, campos obrigatórios e persistência.',
+        priority: 'media',
+        folderIndex: 2,
+      },
+      {
+        title: 'Implementar telas principais e fluxo de criação',
+        notes: 'Conectar formulários, validações e listas.',
+        priority: 'alta',
+        folderIndex: 1,
+      },
+      {
+        title: 'Configurar notificações, ícone e tela de abertura',
+        notes: 'Ajustar contraste, acessibilidade e modo offline.',
+        priority: 'media',
+        folderIndex: 2,
+      },
+      {
+        title: 'Testar em dispositivo Android e corrigir ajustes finais',
+        notes: 'Validar instalação, toques e desempenho.',
+        priority: 'baixa',
+        folderIndex: 2,
+      },
+    ],
+  },
+  {
+    id: 'mvp-rapido',
+    name: 'MVP em 4 Passos',
+    description: 'Para validar uma ideia de aplicativo rapidamente.',
+    defaultGoals: [
+      'Ter protótipo clicável rodando no celular em poucos dias',
+      'Coletar feedback de pelo menos 3 usuários reais',
+    ],
+    defaultFolders: ['Núcleo do App', 'Validação'],
+    defaultSteps: [
+      {
+        title: 'Escrever objetivo único e tela principal do app',
+        notes: 'Uma frase clara do que o app resolve.',
+        priority: 'alta',
+        folderIndex: 0,
+      },
+      {
+        title: 'Criar interface mínima funcional com dados reais',
+        notes: 'Evitar configurações extras antes de validar o núcleo.',
+        priority: 'alta',
+        folderIndex: 0,
+      },
+      {
+        title: 'Testar fluxo completo no celular por 2 dias',
+        notes: 'Anotar pontos de atrito no uso diário.',
+        priority: 'media',
+        folderIndex: 1,
+      },
+      {
+        title: 'Refinar detalhes e preparar versão estável',
+        notes: 'Corrigir bugs encontrados no uso real.',
+        priority: 'baixa',
+        folderIndex: 1,
+      },
+    ],
+  },
+  {
+    id: 'em-branco',
+    name: 'Começar do Zero',
+    description: 'Crie seus próprios subprojetos, pastas e passos personalizados.',
+    defaultGoals: [],
+    defaultFolders: [],
+    defaultSteps: [],
+  },
+];
+
+export const INITIAL_PROJECTS: AppProject[] = [
+  {
+    id: 'proj-gastos',
+    name: 'Controle de Gastos Pessoais',
+    summaryGoal:
+      'Lançar versão 1.0 offline para registrar despesas em menos de 5 segundos no Android.',
+    platform: 'Android + PWA',
+    targetDate: '2026-12-15',
+    accentColor: 'blue',
+    status: 'em_andamento',
+    createdAt: '2026-11-20T10:00:00.000Z',
+    updatedAt: '2026-11-26T18:30:00.000Z',
+    goals: [
+      {
+        id: 'goal-1',
+        title: 'Registrar entrada e saída com apenas 2 toques',
+        completed: true,
+      },
+      {
+        id: 'goal-2',
+        title: 'Resumo mensal por categoria com limite de gastos',
+        completed: false,
+      },
+      {
+        id: 'goal-3',
+        title: 'Exportar relatório mensal em CSV no aparelho',
+        completed: false,
+      },
+    ],
+    folders: [
+      {id: 'fold-ui', name: 'Interface e Fluxo'},
+      {id: 'fold-dados', name: 'Dados e Backup'},
+    ],
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Definir categorias fixas e fluxo rápido de lançamento',
+        notes: 'Alimentação, Transporte, Moradia, Lazer e Saúde.',
+        priority: 'alta',
+        completed: true,
+        todayFocus: false,
+        order: 0,
+        folderId: 'fold-ui',
+      },
+      {
+        id: 'step-2',
+        title: 'Construir teclado numérico rápido na tela inicial',
+        notes: 'Botões grandes de 48px para digitação com uma mão.',
+        priority: 'alta',
+        completed: false,
+        todayFocus: true,
+        order: 1,
+        folderId: 'fold-ui',
+      },
+      {
+        id: 'step-3',
+        title: 'Implementar barra de orçamento mensal e alertas visuais',
+        notes: 'Avisar quando atingir 80% do limite planejado.',
+        priority: 'media',
+        completed: false,
+        todayFocus: true,
+        order: 2,
+        folderId: 'fold-dados',
+      },
+      {
+        id: 'step-4',
+        title: 'Adicionar exportação em CSV e backup local',
+        notes: 'Permitir salvar arquivo direto na pasta Downloads.',
+        priority: 'baixa',
+        completed: false,
+        todayFocus: false,
+        order: 3,
+        folderId: 'fold-dados',
+      },
+    ],
+    subProjects: [
+      {
+        id: 'sub-relatorios',
+        name: 'Módulo de Relatórios e Metas',
+        summaryGoal: 'Visualizar evolução de gastos por mês e metas de economia.',
+        platform: 'Android + PWA',
+        targetDate: '2026-12-10',
+        accentColor: 'violet',
+        status: 'em_andamento',
+        createdAt: '2026-11-22T12:00:00.000Z',
+        updatedAt: '2026-11-26T15:00:00.000Z',
+        goals: [
+          {
+            id: 'goal-sub-1',
+            title: 'Exibir comparativo dos últimos 3 meses',
+            completed: false,
+          },
+        ],
+        folders: [{id: 'fold-graficos', name: 'Gráficos e Filtros'}],
+        steps: [
+          {
+            id: 'step-sub-1',
+            title: 'Criar agrupamento mensal por categoria',
+            notes: 'Somar despesas e mostrar percentual do total.',
+            priority: 'alta',
+            completed: false,
+            todayFocus: true,
+            order: 0,
+            folderId: 'fold-graficos',
+          },
+        ],
+        subProjects: [
+          {
+            id: 'sub-exportacao',
+            name: 'Exportador CSV e PDF',
+            summaryGoal: 'Gerar arquivos compartilháveis direto no WhatsApp ou Drive.',
+            platform: 'Android + PWA',
+            accentColor: 'emerald',
+            status: 'planejando',
+            createdAt: '2026-11-25T10:00:00.000Z',
+            updatedAt: '2026-11-25T10:00:00.000Z',
+            goals: [
+              {
+                id: 'goal-sub-exp-1',
+                title: 'Compartilhar arquivo via menu nativo do Android',
+                completed: false,
+              },
+            ],
+            folders: [{id: 'fold-csv', name: 'Formatação'}],
+            steps: [
+              {
+                id: 'step-sub-exp-1',
+                title: 'Montar gerador CSV compatível com Excel',
+                notes: 'Usar separador ponto e vírgula em UTF-8.',
+                priority: 'media',
+                completed: false,
+                todayFocus: false,
+                order: 0,
+                folderId: 'fold-csv',
+              },
+            ],
+            subProjects: [],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'proj-treino',
+    name: 'Diário de Treinos em Casa',
+    summaryGoal:
+      'App leve com cronômetro de descanso e histórico semanal para treinar sem internet.',
+    platform: 'Android Nativo',
+    targetDate: '2027-01-10',
+    accentColor: 'emerald',
+    status: 'planejando',
+    createdAt: '2026-11-24T14:00:00.000Z',
+    updatedAt: '2026-11-26T09:15:00.000Z',
+    goals: [
+      {
+        id: 'goal-t1',
+        title: 'Criar fichas A/B/C com séries e repetições editáveis',
+        completed: false,
+      },
+      {
+        id: 'goal-t2',
+        title: 'Timer automático entre séries com alerta sonoro/vibração',
+        completed: false,
+      },
+    ],
+    folders: [
+      {id: 'fold-exercicios', name: 'Catálogo de Exercícios'},
+      {id: 'fold-timer', name: 'Cronômetro'},
+    ],
+    steps: [
+      {
+        id: 'step-t1',
+        title: 'Listar biblioteca inicial de exercícios por grupo muscular',
+        notes: 'Incluir variações sem equipamento.',
+        priority: 'alta',
+        completed: false,
+        todayFocus: true,
+        order: 0,
+        folderId: 'fold-exercicios',
+      },
+      {
+        id: 'step-t2',
+        title: 'Prototipar tela de treino ativo com cronômetro fixo',
+        notes: 'Manter tela acesa durante a contagem regressiva.',
+        priority: 'media',
+        completed: false,
+        todayFocus: false,
+        order: 1,
+        folderId: 'fold-timer',
+      },
+      {
+        id: 'step-t3',
+        title: 'Salvar histórico de cargas e constância semanal',
+        notes: 'Exibir calendário simples dos dias treinados.',
+        priority: 'baixa',
+        completed: false,
+        todayFocus: false,
+        order: 2,
+        folderId: 'fold-exercicios',
+      },
+    ],
+    subProjects: [],
+  },
+];
+
+export const INITIAL_REMINDERS: DailyReminder[] = [
+  {
+    id: 'rem-manha',
+    title: 'Revisar prioridades e primeiro passo do dia',
+    time: '09:00',
+    days: [1, 2, 3, 4, 5],
+    projectId: 'all',
+    onlyHighPriority: true,
+    enabled: true,
+  },
+  {
+    id: 'rem-noite',
+    title: 'Avançar 1 passo nos projetos de app',
+    time: '19:30',
+    days: [1, 2, 3, 4, 5, 6],
+    projectId: 'proj-gastos',
+    onlyHighPriority: false,
+    enabled: true,
+  },
+];
